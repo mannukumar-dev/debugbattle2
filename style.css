@@ -24,14 +24,17 @@ body {
     height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 4rem 1rem; /* More top/bottom padding */
+    padding: 2.5rem 1rem; /* More top/bottom padding */
     line-height: 1.5;
-    overflow: hidden; 
+    overflow-y: auto; 
 }
 
 .container {
     width: 100%;
     max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 /* Header */
@@ -50,7 +53,7 @@ header {
 
 .logo-icon {
     font-size: 1rem;
-    filter: grayscale(1);
+    filter: none;
 }
 
 .logo h1 {
@@ -89,7 +92,7 @@ header {
 }
 
 .stat-icon {
-    display: none; /* Minimalist: hide icons */
+    display: block; /* Minimalist: hide icons */
 }
 
 .stat-info span {
@@ -105,8 +108,8 @@ header {
 }
 
 /* BUG #18: Stat Inversion (Inverted colors) */
-.income h3 { color: var(--text-secondary); }
-.expense h3 { color: var(--text-primary); }
+.income h3 {color: var(--text-primary); }
+.expense h3 { color: var(--text-secondary); } 
 
 /* Controls */
 .controls {
@@ -142,7 +145,7 @@ header {
     font-size: 0.8rem;
     transition: opacity 0.2s;
     /* BUG #13: Click through button */
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 .btn-add:hover {
@@ -154,7 +157,8 @@ header {
     margin-top: 1rem;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 340px); /* Increased available height for list */
+    flex: 1;
+    min-height: 0; /* Increased available height for list */
 }
 
 .section-header {
@@ -199,17 +203,24 @@ header {
     display: flex;
     flex-direction: column;
     /* BUG #3: Overflow hidden hides items */
-    overflow: hidden; 
+    overflow-y: auto; 
+    min-height: 20%;
+    flex: 1;
     padding-right: 5px;
 }
-
-.transaction-list::-webkit-scrollbar {
-    width: 2px;
+.transaction-list::-webkit-scrollbar{
+    width: 10px;
+}
+.transaction-list::-webkit-scrollbar-track{
+    background-color: var(--border);
+    
 }
 
 .transaction-list::-webkit-scrollbar-thumb {
-    background: var(--border);
+    border-radius: 10px;
+    background-color: white;
 }
+
 
 .transaction-item {
     display: grid;
@@ -222,7 +233,7 @@ header {
 
 .item-icon {
     font-size: 1.25rem;
-    filter: grayscale(1);
+    filter: none;
     opacity: 0.7;
 }
 
@@ -274,11 +285,15 @@ header {
     transition: opacity 0.2s;
     /* BUG #10: Z-index too low */
     z-index: 1;
+
 }
 
 .modal-overlay.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .modal-content {
@@ -288,7 +303,7 @@ header {
     max-width: 400px;
     padding: 2.5rem;
     /* BUG #2: Overriding visibility logic */
-    display: none;
+    display: block;
 }
 
 .modal-header {
@@ -336,7 +351,7 @@ header {
 
 /* BUG #16: Invisible Dropdown Options */
 .form-group select option {
-    background: #0f172a;
+    background: white;
     color: #0f172a;
 }
 
@@ -384,3 +399,4 @@ header {
     cursor: pointer;
     margin-top: 1rem;
 }
+

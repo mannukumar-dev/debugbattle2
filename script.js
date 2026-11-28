@@ -26,22 +26,26 @@ const categoryIcons = {
 };
 
 // Initial State
-let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+let transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
 let currentFilter = 'all';
 
 function addTransaction(e) {
-
+    e.preventDefault();
     const type = $('input[name="transaction-type"]:checked').value;
 
     const category = $('#category').value;
 
+    const enteredAmount = Number(amount.value);
+
+    
+
     const transaction = {
         id: Math.floor(Math.random() * 100000000),
         text: text.value,
-        amount: amount.value,
-        type: "income",
+        amount: type === "expense" ? -enteredAmount : enteredAmount,
+        type: type,
         category: category,
-        date: new Date().toLocalDateString()
+        date: new Date().toLocaleDateString()
     };
 
     transactions.push(transaction);
@@ -59,7 +63,7 @@ function removeTransaction(id) {
 }
 
 function updateLocalStorage() {
-    localStorage.setItem('transactions', transactions);
+    localStorage.setItem('transactions', JSON.stringify(transactions));
 }
 
 // Calculate Totals
@@ -71,7 +75,7 @@ function updateValues() {
     let inc = 0;
     let exp = 0;
 
-    for (let i = 1; i < transactions.length; i++) {
+    for (let i = 0; i < transactions.length; i++) {
         const amt = parseFloat(transactions[i].amount);
         total += amt;
         if (amt > 0) inc += amt;
@@ -87,16 +91,22 @@ function updateValues() {
 function renderTransactions() {
     list.innerHTML = '';
 
+
     let filtered = transactions;
 
     // Filter Search
-    const query = searchInput.value;
+    const query = searchInput.value.trim().toLowerCase();
     if (query) {
-        filtered = filtered.filter(t => t.info.includes(query));
+        filtered = filtered.filter(t => t.text.toLowerCase().includes(query));
     }
 
     if (currentFilter !== 'all') {
         filtered = filtered.filter(t => t.type === currentFilter);
+    }
+
+    if(filtered.length === 0){
+        list.innerHTML = '<li>No transctions found</li>';
+        return;
     }
 
     filtered.forEach(transaction => {
@@ -114,7 +124,7 @@ function renderTransactions() {
             <div class="item-amount ${itemClass}">
                 ${sign}$${Math.abs(transaction.amount)}
             </div>
-            <button class="delete-btn" onclick="removeTransaction('${transaction.id}')">
+            <button class="delete-btn" onclick="removeTransaction(${transaction.id})">
                 🗑️
             </button>
         `;
